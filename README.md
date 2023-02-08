@@ -16,9 +16,9 @@ Využívat jej je nepovinné, ale doporučované.
 
 ## Co tu je za soubory?
 
-Jistě sis všiml, že soubor `README.md` má v systému Gitlab své speciální místo. Zobrazuje se při procházení adresáři a měl by obsahovat nějaké stručné informace.
+Všimni si, že soubor `README.md` má v systému Gitlab své speciální místo. Zobrazuje se při procházení adresáři a měl by obsahovat nějaké stručné informace.
 
-Dále sis asi všiml souborů `.gitkeep`. Nástroj `git` bohužel umí verzovat jen soubory, nikoli adresáře, takže abys mohl verzovat prázdný adresář, musíš do něj něco vložit. A běžně se můžeš setkat s podobnými soubory jako `.gitkeep`, které slouží přesně k tomuto účelu. Samozřejmě je můžeš smazat, jen si pak budeš muset složku případně vytvořit ručně.
+Dále věnuj pozornost souborům `.gitkeep`. Nástroj `git` bohužel umí verzovat jen soubory, nikoli adresáře, takže aby bylo možné verzovat prázdný adresář, musíš do něj něco vložit. A běžně se můžeš setkat s podobnými soubory jako `.gitkeep`, které slouží přesně k tomuto účelu. Samozřejmě je můžeš smazat, jen si pak budeš muset složku případně vytvořit ručně.
 
 Můžeš tu najít také soubor `.gitignore`, ten je velice důležitý. Definuje, jaké soubory se nemají verzovat. My jsme ho pro tebe už vyplnili doporučeným nastavením pro jazyk C/C++. Takže například soubory, které končí na `.so` nebo `.o` nebo `.out` se verzovat nebudou. Ale samozřejmě si ho můžeš upravit podle sebe. (Například přidat si podpůrné soubory pro vaše IDE.)
 
@@ -40,14 +40,14 @@ Je to jednoduché, vždy můžeš s nástrojem `git` pracovat v příkazové ř�
 
 - `git commit -m "Fixed memory-leaks in 2nd homework"`
 
-  Tímto příkazem takzvaně _commitneš_ změny (vytvoříš novou verzi). Nástroj `git` si uloží aktuální stav tvých souborů do své interní databáze. V tuto chvíli, ale pracuješ jen se svým lokálním repozitářem. Tento příkaz se hodí volat prakticky po každém smysluplném bloku (a samozřejmě bys měl napsat nějakou smysluplnou zprávu).
+  Tímto příkazem takzvaně _commitneš_ změny (vytvoříš novou verzi). Nástroj `git` si uloží aktuální stav tvých souborů do své interní databáze. V tuto chvíli, ale pracuješ jen se svým lokálním repozitářem. Tento příkaz se hodí volat prakticky po každém smysluplném bloku (a samozřejmě musíš napsat nějakou smysluplnou zprávu).
 
 - `git push`
 
-  Dosud si pracoval jen se svým lokálním repozitářem, ale když skončíš svoji práci, je dobré ji odeslat na server. Voláním tohoto příkazu pošleš své změny na server Gitlab a budeš je mít tak zálohované. Doporučujeme ti volat tento příkaz vždy po konci své práce.
+  Dosud jsme pracovali jen se svým lokálním repozitářem, ale když skončíš svoji práci, je dobré ji odeslat na server. Voláním tohoto příkazu pošleš své změny na server Gitlab a budeš je mít tak zálohované. Doporučujeme ti volat tento příkaz vždy po konci své práce.
 
 - `git pull`
 
-  Pokud s GITem začínáš, tak tento příkaz asi nebudeš potřebovat. Hodí se ti tehdy, když pracuješ na více strojích. Před začátkem práce si vždy stáhneš ze systému Gitlab tímto příkazem svoji práci. A po skončení ji příkazem `pull` zase nahraješ zpět. V případě, že by si neprovedl na začátku `pull`, mohlo by se stát, že budeš muset řešit tzv. _konflikty_ a provést _merge_ (sloučení změn). Ale to se ti při práci v PA2 pravděpodobně nestane.
+  Pokud s GITem začínáš, tak tento příkaz asi nebudeš potřebovat. Hodí se ti tehdy, když pracuješ na více strojích. Před začátkem práce si vždy stáhneš ze systému Gitlab tímto příkazem svoji práci. A po skončení ji příkazem `pull` zase nahraješ zpět. V případě, že by nebylo provedeno na začátku volání `pull`, mohlo by se stát, že budeš muset řešit tzv. _konflikty_ a provést _merge_ (sloučení změn). Ale to se ti při práci v PA2 pravděpodobně nestane.
 
 > Tohle je opravdu jednoduchý přehled, podrobné informace o tom jak naplno a správně používat nástroj GIT můžeš získat na předmětu [BI-GIT](https://courses.fit.cvut.cz/BI_GIT/), který ti vřele doporučujeme. Pokud by ses ovšem na něčem zasekl, zeptej se svých cvičících.
