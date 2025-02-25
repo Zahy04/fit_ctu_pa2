@@ -7,7 +7,7 @@ toto je tvůj oficiální repozitář k předmětu PA2. Repozitář ti byl vygen
 Repozitář již obsahuje následující adresáře:
 
 ```
-homework/ ..... domácí úlohy
+homework/ ...... domácí úlohy
 practice/ ...... procvičovací úlohy
 ```
 
