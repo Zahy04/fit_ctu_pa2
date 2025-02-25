@@ -4,12 +4,11 @@ Ahoj studente,
 
 toto je tvůj oficiální repozitář k předmětu PA2. Repozitář ti byl vygenerován automaticky, dle doporučené struktury, ale ty si ji můžeš upravit dle svého uvážení. Případně to zkonzultuj se svými cvičícími.
 
-Repozitář již obsahuje 3 adresáře:
+Repozitář již obsahuje následující adresáře:
 
 ```
 homework/ ..... domácí úlohy
 practice/ ...... procvičovací úlohy
-semestral/ ..... semestrální úloha
 ```
 
 Využívat jej je nepovinné, ale doporučované.
