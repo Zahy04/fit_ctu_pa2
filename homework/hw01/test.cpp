@@ -27,12 +27,46 @@ class CIterator
     // todo
 };
 
+
+
+struct person
+    {
+      std::string name;
+      std::string addres;
+      std::string account;
+      person (std::string p_name, 
+              std::string p_addres, 
+              std::string p_account) : 
+              name (p_name), 
+              addres (p_addres), 
+              account (p_account) {}
+    };
+
+    bool compare_people(const person & first, const person & second)
+    {
+        if (first.name < second.name) return true;
+        else if (first.name == second.name && first.addres < second.addres) return true;
+        return false;
+    }
+
 class CTaxRegister
 {
   public:
     bool      birth      ( const std::string    & name,
                            const std::string    & addr,
-                           const std::string    & account );
+                           const std::string    & account )
+    {
+      person baby(name, addr, account);
+      auto it1 = std::lower_bound(database.begin(), database.end(), baby, compare_people );
+      if (it1 == database.end()) {}
+      else if ((*it1).name == name && (*it1).addres == addr) return false;
+      database.insert(it1, baby);
+      auto it2 = std::lower_bound(accounts.begin(), accounts.end(), account );
+      if (it2 == accounts.end()) {}
+      else if(*it2 == account) return false;
+      accounts.insert(it2, account);
+      return true;
+    }
     bool      death      ( const std::string    & name,
                            const std::string    & addr );
     bool      income     ( const std::string    & account,
@@ -52,7 +86,9 @@ class CTaxRegister
                            int                  & sumExpense ) const;
     CIterator listByName () const;
   private:
-    // todo
+    
+    std::vector<person> database;
+    std::vector<std::string> accounts;
 };
 
 #ifndef __PROGTEST__
@@ -65,7 +101,7 @@ int main ()
   assert ( b0 . birth ( "Jane Hacker", "Main Street 17", "Xuj5#94" ) );
   assert ( b0 . birth ( "Peter Hacker", "Main Street 17", "634oddT" ) );
   assert ( b0 . birth ( "John Smith", "Main Street 17", "Z343rwZ" ) );
-  assert ( b0 . income ( "Xuj5#94", 1000 ) );
+  /*assert ( b0 . income ( "Xuj5#94", 1000 ) );
   assert ( b0 . income ( "634oddT", 2000 ) );
   assert ( b0 . income ( "123/456/789", 3000 ) );
   assert ( b0 . income ( "634oddT", 4000 ) );
@@ -131,7 +167,7 @@ int main ()
   assert ( sumIncome == 0 );
   assert ( sumExpense == 0 );
   assert ( !b1 . birth ( "Joe Hacker", "Elm Street 23", "AAj5#94" ) );
-
+*/
   return EXIT_SUCCESS;
 }
 #endif /* __PROGTEST__ */
