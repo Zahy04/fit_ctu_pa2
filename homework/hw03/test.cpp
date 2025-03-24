@@ -77,7 +77,7 @@ struct person
     Surname = new char[strlen(surname) + 1];
     strcpy(Surname, surname);
     Psize = 1;
-    Pcapacity = 10;
+    Pcapacity = 5;
     addresses = new address [Pcapacity];
     addresses[0] = address(date, street, city);
   }
@@ -124,7 +124,7 @@ struct person
     char *Surname;
     address * addresses;
     long Psize = 0;
-    long Pcapacity = 10;
+    long Pcapacity = 5;
   
 };
 
@@ -170,7 +170,7 @@ int AlowerBound (address * array, int size, const char * target)
 class CRegister
 {
   public:
-    CRegister () : size(0), capacity (10)
+    CRegister () : size(0), capacity (5)
     {
       sPtr = new int (1);
       array = new person [capacity];
@@ -201,6 +201,7 @@ class CRegister
       capacity = other.capacity;
       return *this;
     }
+
     ~CRegister ()
     {
       if (--(*sPtr) == 0) 
