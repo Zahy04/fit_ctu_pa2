@@ -175,21 +175,17 @@ class CRegister
       sPtr = new int (1);
       array = new person [capacity];
     }
-    CRegister (const CRegister & other) : size(other.size), capacity (other.capacity)
+
+    CRegister (const CRegister & other) : sPtr(other.sPtr), 
+    array(other.array), size(other.size), capacity (other.capacity)
     {
-      sPtr = new int (1);
-      array = new person [capacity];
-      for (int i = 0 ; i < other.size ; i++)
-      {
-        array[i] = other.array[i];
-      }
+      (*sPtr)++;
     }
     
     CRegister& operator= (CRegister other)
     {
       if (this == &other) return *this;
-      if (this == &other) return *this;
-      if (*sPtr == 1)
+      if (--(*sPtr) == 0)
       {
         delete []array;
         delete sPtr;
@@ -219,6 +215,7 @@ class CRegister
     {
       int personIndex = lowerBound(array, size, id);
       if (personIndex < size && strcmp(array[personIndex].ID, id) == 0) return false;
+      
       deepCopy();
       if (size == capacity)
       {
@@ -249,10 +246,11 @@ class CRegister
     {
       int personIndex = lowerBound(array, size, id);
       if (personIndex >= size || strcmp(array[personIndex].ID, id) != 0) return false;
+      deepCopy();
       person &wanted = array[personIndex];
       int AddressIndex = AlowerBound(wanted.addresses, wanted.Psize, date);
       if (AddressIndex < wanted.Psize && strcmp(wanted.addresses[AddressIndex].Date , date) == 0) return false;
-      deepCopy();
+      
       if(wanted.Psize == wanted.Pcapacity)
       {
         wanted.Pcapacity *= 2;
@@ -287,7 +285,6 @@ class CRegister
     void deepCopy()
     {
       if((*sPtr) == 1 ) return;
-      else
       (*sPtr) --;
       sPtr = new int (1);
       person * tmp = new person[capacity];
@@ -392,6 +389,7 @@ int main ()
 2002-12-05 Sunset boulevard Los Angeles
 2003-05-12 Elm street Atlanta
 )###" ) );
+
   return EXIT_SUCCESS;
 }
 #endif /* __PROGTEST__ */
