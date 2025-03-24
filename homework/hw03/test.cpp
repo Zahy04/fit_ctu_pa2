@@ -31,6 +31,16 @@ struct address
     strcpy(City, other.City);
   }
 
+  address(address && other)
+  {
+    strcpy(Date, other.Date);
+    
+    Street = other.Street;
+    other.Street = nullptr;
+    City = other.City;
+    other.City = nullptr;
+  }
+
   address &operator=(const address &other)
   {
     if (this == &other) return *this;
@@ -46,6 +56,19 @@ struct address
     City = new char[strlen(other.City) + 1];
     strcpy(City, other.City);
 
+    return *this;
+  }
+
+  address & operator = (address && other)
+  {
+    if (this == &other) return *this;
+    delete[] Street;
+    delete[] City;
+    strcpy(Date, other.Date);
+    Street = other.Street;
+    other.Street = nullptr;
+    City = other.City;
+    other.City = nullptr;
     return *this;
   }
 
@@ -82,6 +105,39 @@ struct person
     addresses[0] = address(date, street, city);
   }
 
+  person (person && other)
+  {
+    strcpy(ID, other.ID);
+    Name = other.Name;
+    other.Name = nullptr;
+    Surname = other.Surname;
+    other.Surname = nullptr;
+    Psize = other.Psize;
+    Pcapacity = other.Pcapacity;
+    addresses = other.addresses;
+    other.addresses = nullptr;
+  }
+
+  person& operator= (person && other)
+  {
+    if (this == &other) return *this;
+    delete [] Name;
+    delete [] Surname;
+    delete [] addresses;
+    Psize = other.Psize;
+    Pcapacity = other.Pcapacity;
+    strcpy(ID, other.ID);
+    Name = other.Name;
+    other.Name = nullptr;
+    Surname =  other.Surname;
+    other.Surname = nullptr;
+    addresses = other.addresses;
+    other.addresses = nullptr;
+    return *this;
+  }
+
+
+
   person(const person &other)
   {
     strcpy(ID, other.ID);
@@ -95,7 +151,7 @@ struct person
     for (long i = 0; i < Psize; i++) addresses[i] = other.addresses[i];  
     }
 
-  person& operator= (person other)
+  person& operator= (const person & other)
   {
     if (this == &other) return *this;
     delete [] Name;
@@ -129,7 +185,7 @@ struct person
 };
 
 
-int lowerBound (person * array, int size, const char * target)
+int lowerBound (person * array, const int & size, const char * target)
 {
   if (size == 0) return 0;
   int mid;
@@ -147,7 +203,7 @@ int lowerBound (person * array, int size, const char * target)
   return low;
 }
 
-int AlowerBound (address * array, int size, const char * target)
+int lowerBound (const address * array, const int & size, const char * target)
 {
   if (size == 0) return 0;
   int mid;
@@ -215,7 +271,6 @@ class CRegister
     {
       int personIndex = lowerBound(array, size, id);
       if (personIndex < size && strcmp(array[personIndex].ID, id) == 0) return false;
-      
       deepCopy();
       if (size == capacity)
       {
@@ -223,16 +278,16 @@ class CRegister
         person * tmp = new person [capacity];
         for (int i = 0; i < size ; i++)
         {
-          tmp[i] = array[i];
+          tmp[i] = std::move(array[i]);
         }
-        delete [] array;
+        delete[] array;
         array = tmp;
       }
       
       
       for (int i = size; i > personIndex; i--)
       {
-        array[i] = array[i-1];
+        array[i] = std::move(array[i-1]);
       }
       array[personIndex] = person(id, name, surname, city, street, date);
       size ++;
@@ -248,20 +303,20 @@ class CRegister
       if (personIndex >= size || strcmp(array[personIndex].ID, id) != 0) return false;
       deepCopy();
       person &wanted = array[personIndex];
-      int AddressIndex = AlowerBound(wanted.addresses, wanted.Psize, date);
+      int AddressIndex = lowerBound(wanted.addresses, wanted.Psize, date);
       if (AddressIndex < wanted.Psize && strcmp(wanted.addresses[AddressIndex].Date , date) == 0) return false;
       
       if(wanted.Psize == wanted.Pcapacity)
       {
         wanted.Pcapacity *= 2;
         address * tmp = new address [wanted.Pcapacity];
-        for (int i = 0 ; i < wanted.Psize; i++) tmp[i] = wanted.addresses[i];
+        for (int i = 0 ; i < wanted.Psize; i++) tmp[i] = std::move(wanted.addresses[i]);
         delete [] wanted.addresses;
         wanted.addresses = tmp;
       }
       for (int i = wanted.Psize; i > AddressIndex; i--)
       {
-        wanted.addresses[i] = wanted.addresses[i-1];
+        wanted.addresses[i] = std::move(wanted.addresses[i-1]);
       }
       wanted.addresses[AddressIndex] = address(date, street, city);
       wanted.Psize ++;
